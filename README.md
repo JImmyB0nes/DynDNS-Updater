@@ -1,59 +1,60 @@
-🔄 **Automatische DynDNS-Aktualisierung**
-Der Windows Server prüft **alle 10 Minuten** seine öffentliche IPv4-Adresse und aktualisiert den hinterlegten DynDNS-Hostnamen automatisch, sobald sich die IP-Adresse ändert.
-🔐 **Die DynDNS-Zugangsdaten werden verschlüsselt gespeichert.**
-Das Passwort wird bei der Einrichtung nicht sichtbar angezeigt und anschließend verschlüsselt auf dem Server abgelegt.
+# DynDNS-Updater
 
+🔄 **Automatic DynDNS Updates**
+The Windows Server checks its public IPv4 address **every 10 minutes** and automatically updates the configured DynDNS hostname whenever the IP address changes.
 
-
-* * *
-
-## 📋 Voraussetzungen
-
-*   🖥️ Windows Server / Windows-PC
-    
-*   🔑 Administratorrechte
-    
-*   🌐 DynDNS-Account
-    
-*   🏷️ DynDNS-Hostname
-    
-*   👤 DynDNS-Benutzername
-    
-*   🔒 DynDNS-Passwort
-    
-*   🌍 Internetzugang
-    
+🔐 **The DynDNS credentials are stored encrypted.**
+The password is not displayed during setup and is then stored encrypted on the server.
 
 * * *
 
-## 🚀 1. Installer starten
+## 📋 Requirements
 
-Die Datei:
+*   🖥️ Windows Server / Windows PC
+
+*   🔑 Administrator rights
+
+*   🌐 DynDNS account
+
+*   🏷️ DynDNS hostname
+
+*   👤 DynDNS username
+
+*   🔒 DynDNS password
+
+*   🌍 Internet connection
+
+* * *
+
+## 🚀 1. Start the Installer
+
+Copy the file:
 DynDNS-installer.rar
-auf den Windows Server kopieren.
-Anschließend die EXE **als Administrator** starten.
-💡 **Tipp:**
-Rechtsklick auf die EXE → **Als Administrator ausführen**
+to the Windows Server.
+Then start the EXE **as Administrator**.
+
+💡 **Tip:**
+Right-click the EXE → **Run as administrator**
 
 * * *
 
-## 🔐 2. DynDNS-Zugangsdaten eingeben
+## 🔐 2. Enter the DynDNS Credentials
 
-Der Installer fragt nacheinander folgende Daten ab:
+The installer asks for the following data in sequence:
 
 ```
 DynDNS Hostname:
-DynDNS Benutzername:
-DynDNS Passwort:
+DynDNS Username:
+DynDNS Password:
 ```
 
-🔒 Das Passwort wird während der Eingabe **nicht angezeigt**.
-Nach der Eingabe werden die Zugangsdaten verschlüsselt gespeichert.
+🔒 The password is **not displayed** while entering it.
+After entering, the credentials are stored encrypted.
 
-### 🔐 Sicherheit
+### 🔐 Security
 
-Die Zugangsdaten werden **nicht als Klartext-Passwort** gespeichert.
-Im Installationsverzeichnis werden unter anderem folgende Dateien angelegt:
+The credentials are **not stored as a plain-text password**.
+The following files are created in the installation directory, among others:
 
 ```
 C:\scripts\
@@ -64,261 +65,260 @@ C:\scripts\
 └── 📋 DynDNS.log
 ```
 
-Die Dateien mit den Zugangsdaten erhalten zusätzlich eingeschränkte Windows-Dateiberechtigungen.
+The files containing credentials additionally receive restricted Windows file permissions.
 
 * * *
 
-## ⚙️ 3. Automatische Einrichtung
+## ⚙️ 3. Automatic Setup
 
-Der Installer erledigt die komplette Einrichtung automatisch.
-Dabei werden:
+The installer completes the entire setup automatically.
+It will:
 
-*   📁 der Installationsordner erstellt
-    
-*   🔐 die Zugangsdaten verschlüsselt gespeichert
-    
-*   🔧 der DynDNS-Updater eingerichtet
-    
-*   🛡️ die Dateiberechtigungen gesetzt
-    
-*   ⏰ die Windows-Aufgabe erstellt
-    
-*   🧪 ein Funktionstest durchgeführt
-    
+*   📁 create the installation folder
+
+*   🔐 store the credentials encrypted
+
+*   🔧 set up the DynDNS updater
+
+*   🛡️ set the file permissions
+
+*   ⏰ create the Windows task
+
+*   🧪 run a functionality test
 
 * * *
 
-## ⏰ 4. Automatische Windows-Aufgabe
+## ⏰ 4. Automatic Windows Task
 
-Es wird automatisch eine geplante Aufgabe mit dem Namen
+A scheduled task named
 
 ```
 DynDNS
 ```
 
-erstellt.
+is created automatically.
 
-### Einstellungen
+### Settings
 
-| Einstellung | Wert |
+| Setting | Value |
 | --- | --- |
-| ⏱️ Intervall | Alle 10 Minuten |
-| 👤 Benutzer | SYSTEM |
-| 🔄 Ausführung | Automatisch |
-| 🖥️ Anmeldung erforderlich | Nein |
-| ✅ Aufgabe | Aktiviert |
+| ⏱️ Interval | Every 10 minutes |
+| 👤 User | SYSTEM |
+| 🔄 Execution | Automatic |
+| 🖥️ Logon required | No |
+| ✅ Task | Enabled |
 
-Die Aktualisierung läuft damit vollständig im Hintergrund.
-
-* * *
-
-## 🧪 5. Funktionstest
-
-Nach der Installation führt der Installer automatisch einen ersten Test durch.
-
-### ✅ Erfolgreiches Update
-
-Beispielsweise:
-
-```
-DynDNS Antwort: good xx.xx.xx.xx
-DynDNS erfolgreich aktualisiert.
-```
-
-### ℹ️ IP unverändert
-
-Wenn die IP bereits bekannt ist:
-
-```
-Keine Aenderung. IP: xx.xx.xx.xx
-```
-
-Das ist **kein Fehler**. In diesem Fall wird kein unnötiger Update-Request an DynDNS gesendet.
+The update therefore runs completely in the background.
 
 * * *
 
-## 🔎 6. Windows-Aufgabe kontrollieren
+## 🧪 5. Functionality Test
 
-Mit folgendem Befehl kann geprüft werden, ob die Aufgabe korrekt eingerichtet wurde:
+After installation, the installer automatically runs a first test.
+
+### ✅ Successful Update
+
+For example:
+
+```
+DynDNS response: good xx.xx.xx.xx
+DynDNS updated successfully.
+```
+
+### ℹ️ IP Unchanged
+
+If the IP is already known:
+
+```
+No change. IP: xx.xx.xx.xx
+```
+
+This is **not an error**. In this case, no unnecessary update request is sent to DynDNS.
+
+* * *
+
+## 🔎 6. Check the Windows Task
+
+The following command can be used to verify that the task was set up correctly:
 
 ```powershell
 schtasks /Query /TN "DynDNS" /V /FO LIST
 ```
 
-Folgende Werte sollten vorhanden sein:
+The following values should be present:
 
 ```
-Status:                     Bereit
-Status der geplanten Aufgabe: Aktiviert
-Als Benutzer ausführen:     SYSTEM
-Wiederholung:               alle 10 Minuten
-Letztes Ergebnis:           0
+Status:                     Running / Ready
+Scheduled Task State:       Enabled
+Run As User:                SYSTEM
+Repeat:                     Every 10 minutes
+Last Result:                0
 ```
 
-### 🟢 Wichtig
+### 🟢 Important
 
-**Letztes Ergebnis:** `0`
-bedeutet, dass der letzte Lauf erfolgreich beendet wurde.
+**Last Result:** `0`
+means the last run finished successfully.
 
 * * *
 
-## ▶️ 7. DynDNS manuell starten
+## ▶️ 7. Start DynDNS Manually
 
-Für einen manuellen Test kann die Aufgabe jederzeit gestartet werden:
+For a manual test, the task can be started at any time:
 
 ```powershell
 schtasks /Run /TN "DynDNS"
 ```
 
-Danach einige Sekunden warten.
+Then wait a few seconds.
 
 * * *
 
-## 📋 8. Log kontrollieren
+## 📋 8. Check the Log
 
-Das Protokoll befindet sich unter:
+The log file is located at:
 
 ```
 C:\scripts\DynDNS.log
 ```
 
-Die letzten Einträge anzeigen:
+Show the last entries:
 
 ```powershell
 Get-Content C:\scripts\DynDNS.log -Tail 10
 ```
 
-### ✅ Erfolgreiches Update
+### ✅ Successful Update
 
 ```
-IP geaendert:  -> xx.xx.xx.xx
-DynDNS Antwort: good xx.xx.xx.xx
-DynDNS erfolgreich aktualisiert.
+IP changed:  -> xx.xx.xx.xx
+DynDNS response: good xx.xx.xx.xx
+DynDNS updated successfully.
 ```
 
-### ℹ️ Keine Änderung
+### ℹ️ No Change
 
 ```
-Keine Aenderung. IP: xx.xx.xx.xx
+No change. IP: xx.xx.xx.xx
 ```
 
 * * *
 
-## 🔄 9. Update erzwingen
+## 🔄 9. Force an Update
 
-Für einen vollständigen Funktionstest kann die zuletzt gespeicherte IP gelöscht werden.
+For a full functionality test, the last stored IP can be deleted.
 
 ```powershell
 Remove-Item C:\scripts\DynDNS_LastIP.txt -Force
 ```
 
-Anschließend die Aufgabe starten:
+Then start the task:
 
 ```powershell
 schtasks /Run /TN "DynDNS"
 ```
 
-Danach das Log prüfen:
+Then check the log:
 
 ```powershell
 Get-Content C:\scripts\DynDNS.log -Tail 5
 ```
 
-### 🟢 Erwartetes Ergebnis
+### 🟢 Expected Result
 
 ```
-IP geaendert:  -> xx.xx.xx.xx
-DynDNS Antwort: good xx.xx.xx.xx
-DynDNS erfolgreich aktualisiert.
+IP changed:  -> xx.xx.xx.xx
+DynDNS response: good xx.xx.xx.xx
+DynDNS updated successfully.
 ```
 
 * * *
 
-## 🛠️ 10. Fehlerbehebung
+## 🛠️ 10. Troubleshooting
 
-### ❌ DynDNS wird nicht aktualisiert
+### ❌ DynDNS Is Not Updating
 
-Zuerst das Log prüfen:
+First check the log:
 
 ```powershell
 Get-Content C:\scripts\DynDNS.log -Tail 20
 ```
 
-Danach die Aufgabe manuell starten:
+Then start the task manually:
 
 ```powershell
 schtasks /Run /TN "DynDNS"
 ```
 
-Anschließend erneut das Log prüfen.
+Then check the log again.
 
 * * *
 
-### 🔐 Zugangsdaten / Konfiguration prüfen
+### 🔐 Check Credentials / Configuration
 
-Die Konfigurationsdateien befinden sich unter:
+The configuration files are located at:
 
 ```
 C:\scripts\DynDNS.config
 C:\scripts\DynDNS.key
 ```
 
-⚠️ **Diese Dateien nicht löschen oder verändern.**
-Sie werden für die verschlüsselte Speicherung und Entschlüsselung der DynDNS-Zugangsdaten benötigt.
+⚠️ **Do not delete or modify these files.**
+They are required for the encrypted storage and decryption of the DynDNS credentials.
 
 * * *
 
-## 🗑️ 11. Deinstallation
+## 🗑️ 11. Uninstallation
 
-### ⏰ Geplante Aufgabe entfernen
+### ⏰ Remove the Scheduled Task
 
 ```powershell
 schtasks /Delete /TN "DynDNS" /F
 ```
 
-### 📁 Installationsordner entfernen
+### 📁 Remove the Installation Folder
 
-Anschließend kann der Ordner
+Then the folder
 
 ```
 C:\scripts
 ```
 
-entfernt werden.
-⚠️ Dabei werden auch Logdatei und verschlüsselte Zugangsdaten gelöscht.
+can be removed.
+⚠️ This also deletes the log file and the encrypted credentials.
 
 * * *
 
-# ✅ Ergebnis
+# ✅ Result
 
-Nach erfolgreicher Installation läuft die Lösung vollständig automatisch:
+After a successful installation, the solution runs fully automatically:
 
 ```
 🖥️ Windows Server
        ↓
-⏰ alle 10 Minuten
+⏰ every 10 minutes
        ↓
-🌍 öffentliche IPv4-Adresse prüfen
+🌍 check public IPv4 address
        ↓
-🔎 IP geändert?
+🔎 IP changed?
        ↓
    ┌───┴───┐
    │       │
-  Nein    Ja
+  No      Yes
    │       │
    ↓       ↓
  ℹ️       🌐
-nichts   DynDNS
-tun      aktualisieren
+do      DynDNS
+nothing update
            ↓
-        📋 Log schreiben
+        📋 write log
 ```
 
-### 🔐 Sicherheit
+### 🔐 Security
 
-**Hostname, Benutzername und Passwort müssen nicht dauerhaft manuell im Script hinterlegt werden.**
-Das Passwort wird bei der Installation verdeckt eingegeben und **verschlüsselt gespeichert**.
+**Hostname, username, and password do not need to be permanently hardcoded in the script.**
+The password is entered hidden during installation and **stored encrypted**.
 
-### 🎯 Betrieb
+### 🎯 Operation
 
-**Einmal installieren → danach automatische Aktualisierung alle 10 Minuten.**
+**Install once → then automatic updates every 10 minutes.**
