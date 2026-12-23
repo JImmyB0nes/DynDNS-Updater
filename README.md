@@ -1,324 +1,127 @@
-# DynDNS-Updater
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JImmyB0nes/DynDNS-Updater/main/docs/brand/banner-narrow-dark.svg">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/JImmyB0nes/DynDNS-Updater/main/docs/brand/banner-narrow-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JImmyB0nes/DynDNS-Updater/main/docs/brand/banner-dark.svg">
+    <img src="https://raw.githubusercontent.com/JImmyB0nes/DynDNS-Updater/main/docs/brand/banner-light.svg" alt="DynDNS Updater. Checks the public IPv4 of a Windows server every 10 minutes and updates DynDNS." width="100%">
+  </picture>
+</p>
 
-🔄 **Automatic DynDNS Updates**
-The Windows Server checks its public IPv4 address **every 10 minutes** and automatically updates the configured DynDNS hostname whenever the IP address changes.
+<p align="center">
+  <a href="https://github.com/JImmyB0nes/DynDNS-Updater/releases/latest"><img src="https://img.shields.io/github/v/release/JImmyB0nes/DynDNS-Updater?style=flat-square&labelColor=2b2e36&color=ff6a33&label=release" alt="Latest release"></a>
+  <a href="https://github.com/JImmyB0nes/DynDNS-Updater/releases"><img src="https://img.shields.io/github/downloads/JImmyB0nes/DynDNS-Updater/total?style=flat-square&labelColor=2b2e36&color=ff6a33&label=downloads" alt="Release downloads"></a>
+  <img src="https://img.shields.io/badge/Windows-Server%20%7C%20PC-ff6a33?style=flat-square&labelColor=2b2e36" alt="Windows: Server | PC">
+  <img src="https://img.shields.io/badge/PowerShell-script-ff6a33?style=flat-square&labelColor=2b2e36" alt="PowerShell: script">
+</p>
 
-🔐 **The DynDNS credentials are stored encrypted.**
-The password is not displayed during setup and is then stored encrypted on the server.
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#files">Files</a> ·
+  <a href="#checking-the-updater">Check</a> ·
+  <a href="#security">Security</a> ·
+  <a href="#uninstall">Uninstall</a>
+</p>
 
-* * *
+The server checks its public IPv4 address **every 10 minutes** and updates your DynDNS host name when the address has changed. You enter the credentials once during setup; they are stored encrypted.
 
-## 📋 Requirements
+## Requirements
 
-*   🖥️ Windows Server / Windows PC
+- Windows Server or Windows PC with administrator rights
+- Internet connection
+- DynDNS account with host name, username and password
 
-*   🔑 Administrator rights
+## Installation
 
-*   🌐 DynDNS account
+1. Download `DynDNS-Installer.exe` from the [latest release](https://github.com/JImmyB0nes/DynDNS-Updater/releases/latest) and copy it to the server.
+2. Right-click the file and choose **Run as administrator**.
+3. Enter the data the installer asks for. The password is not shown while you type.
 
-*   🏷️ DynDNS hostname
+   ```
+   DynDNS Hostname:
+   DynDNS Username:
+   DynDNS Password:
+   ```
 
-*   👤 DynDNS username
+The installer then creates the folder, encrypts the credentials, sets the file permissions, creates the scheduled task and runs a first test.
 
-*   🔒 DynDNS password
+## How it works
 
-*   🌍 Internet connection
-
-* * *
-
-## 🚀 1. Start the Installer
-
-Copy the file:
-DynDNS-installer.rar
-to the Windows Server.
-Then start the EXE **as Administrator**.
-
-💡 **Tip:**
-Right-click the EXE → **Run as administrator**
-
-* * *
-
-## 🔐 2. Enter the DynDNS Credentials
-
-The installer asks for the following data in sequence:
-
-```
-DynDNS Hostname:
-DynDNS Username:
-DynDNS Password:
-```
-
-🔒 The password is **not displayed** while entering it.
-After entering, the credentials are stored encrypted.
-
-### 🔐 Security
-
-The credentials are **not stored as a plain-text password**.
-The following files are created in the installation directory, among others:
-
-```
-C:\scripts\
-├── 🔧 dyndns.ps1
-├── 🔐 DynDNS.config
-├── 🔑 DynDNS.key
-├── 💾 DynDNS_LastIP.txt
-└── 📋 DynDNS.log
+```mermaid
+flowchart LR
+    A["Every 10 minutes"] --> B["Check public IPv4"]
+    B --> C{"Changed?"}
+    C -- No --> D["Do nothing"]
+    C -- Yes --> E["Update DynDNS"]
+    E --> F["Write log"]
 ```
 
-The files containing credentials additionally receive restricted Windows file permissions.
-
-* * *
-
-## ⚙️ 3. Automatic Setup
-
-The installer completes the entire setup automatically.
-It will:
-
-*   📁 create the installation folder
-
-*   🔐 store the credentials encrypted
-
-*   🔧 set up the DynDNS updater
-
-*   🛡️ set the file permissions
-
-*   ⏰ create the Windows task
-
-*   🧪 run a functionality test
-
-* * *
-
-## ⏰ 4. Automatic Windows Task
-
-A scheduled task named
-
-```
-DynDNS
-```
-
-is created automatically.
-
-### Settings
+The scheduled task is called `DynDNS`:
 
 | Setting | Value |
 | --- | --- |
-| ⏱️ Interval | Every 10 minutes |
-| 👤 User | SYSTEM |
-| 🔄 Execution | Automatic |
-| 🖥️ Logon required | No |
-| ✅ Task | Enabled |
+| Interval | Every 10 minutes |
+| User | SYSTEM |
+| Logon required | No |
 
-The update therefore runs completely in the background.
+## Files
 
-* * *
+Everything is stored in `C:\scripts`:
 
-## 🧪 5. Functionality Test
+| File | Purpose |
+| --- | --- |
+| `dyndns.ps1` | The updater |
+| `DynDNS.config` | Configuration and encrypted credentials |
+| `DynDNS.key` | Key for decryption |
+| `DynDNS_LastIP.txt` | Last known public IP |
+| `DynDNS.log` | Log |
 
-After installation, the installer automatically runs a first test.
+> [!IMPORTANT]
+> Do not delete or change `DynDNS.config` and `DynDNS.key`. The updater needs both to decrypt the credentials.
 
-### ✅ Successful Update
+## Checking the updater
 
-For example:
-
-```
-DynDNS response: good xx.xx.xx.xx
-DynDNS updated successfully.
-```
-
-### ℹ️ IP Unchanged
-
-If the IP is already known:
-
-```
-No change. IP: xx.xx.xx.xx
-```
-
-This is **not an error**. In this case, no unnecessary update request is sent to DynDNS.
-
-* * *
-
-## 🔎 6. Check the Windows Task
-
-The following command can be used to verify that the task was set up correctly:
+Show the scheduled task. **Last Result** `0` means the last run finished successfully.
 
 ```powershell
 schtasks /Query /TN "DynDNS" /V /FO LIST
 ```
 
-The following values should be present:
-
-```
-Status:                     Running / Ready
-Scheduled Task State:       Enabled
-Run As User:                SYSTEM
-Repeat:                     Every 10 minutes
-Last Result:                0
-```
-
-### 🟢 Important
-
-**Last Result:** `0`
-means the last run finished successfully.
-
-* * *
-
-## ▶️ 7. Start DynDNS Manually
-
-For a manual test, the task can be started at any time:
+Run it now and read the log a few seconds later:
 
 ```powershell
 schtasks /Run /TN "DynDNS"
-```
-
-Then wait a few seconds.
-
-* * *
-
-## 📋 8. Check the Log
-
-The log file is located at:
-
-```
-C:\scripts\DynDNS.log
-```
-
-Show the last entries:
-
-```powershell
 Get-Content C:\scripts\DynDNS.log -Tail 10
 ```
 
-### ✅ Successful Update
+| Log entry | Meaning |
+| --- | --- |
+| `DynDNS response: good xx.xx.xx.xx` | The host name was updated |
+| `No change. IP: xx.xx.xx.xx` | The IP is already known, no request was sent. This is not an error |
 
-```
-IP changed:  -> xx.xx.xx.xx
-DynDNS response: good xx.xx.xx.xx
-DynDNS updated successfully.
-```
-
-### ℹ️ No Change
-
-```
-No change. IP: xx.xx.xx.xx
-```
-
-* * *
-
-## 🔄 9. Force an Update
-
-For a full functionality test, the last stored IP can be deleted.
+To force a full update, delete the stored IP and run the task again:
 
 ```powershell
 Remove-Item C:\scripts\DynDNS_LastIP.txt -Force
-```
-
-Then start the task:
-
-```powershell
 schtasks /Run /TN "DynDNS"
 ```
 
-Then check the log:
+## Security
 
-```powershell
-Get-Content C:\scripts\DynDNS.log -Tail 5
-```
+The password is entered hidden and never stored as plain text. The files that hold the credentials also get restricted Windows permissions.
 
-### 🟢 Expected Result
+## Uninstall
 
-```
-IP changed:  -> xx.xx.xx.xx
-DynDNS response: good xx.xx.xx.xx
-DynDNS updated successfully.
-```
-
-* * *
-
-## 🛠️ 10. Troubleshooting
-
-### ❌ DynDNS Is Not Updating
-
-First check the log:
-
-```powershell
-Get-Content C:\scripts\DynDNS.log -Tail 20
-```
-
-Then start the task manually:
-
-```powershell
-schtasks /Run /TN "DynDNS"
-```
-
-Then check the log again.
-
-* * *
-
-### 🔐 Check Credentials / Configuration
-
-The configuration files are located at:
-
-```
-C:\scripts\DynDNS.config
-C:\scripts\DynDNS.key
-```
-
-⚠️ **Do not delete or modify these files.**
-They are required for the encrypted storage and decryption of the DynDNS credentials.
-
-* * *
-
-## 🗑️ 11. Uninstallation
-
-### ⏰ Remove the Scheduled Task
+> [!WARNING]
+> The second command deletes the whole folder `C:\scripts`, including the log, the credentials and anything else you keep there.
 
 ```powershell
 schtasks /Delete /TN "DynDNS" /F
+Remove-Item "C:\scripts" -Recurse -Force
 ```
 
-### 📁 Remove the Installation Folder
+---
 
-Then the folder
-
-```
-C:\scripts
-```
-
-can be removed.
-⚠️ This also deletes the log file and the encrypted credentials.
-
-* * *
-
-# ✅ Result
-
-After a successful installation, the solution runs fully automatically:
-
-```
-🖥️ Windows Server
-       ↓
-⏰ every 10 minutes
-       ↓
-🌍 check public IPv4 address
-       ↓
-🔎 IP changed?
-       ↓
-   ┌───┴───┐
-   │       │
-  No      Yes
-   │       │
-   ↓       ↓
- ℹ️       🌐
-do      DynDNS
-nothing update
-           ↓
-        📋 write log
-```
-
-### 🔐 Security
-
-**Hostname, username, and password do not need to be permanently hardcoded in the script.**
-The password is entered hidden during installation and **stored encrypted**.
-
-### 🎯 Operation
-
-**Install once → then automatic updates every 10 minutes.**
+<p align="center">
+  <sub><a href="https://jimmybones.de">jimmybones.de</a> · <a href="https://github.com/JImmyB0nes">More projects by JImmyB0nes</a></sub>
+</p>
